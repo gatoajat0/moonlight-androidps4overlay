@@ -37,11 +37,10 @@ jobs:
           java-version: '17'
           cache: 'gradle'
 
-      - name: Configurar Android SDK e NDK
-        uses: android-actions/setup-android@v3
-
-      - name: Dar permissao ao Gradle e compilar APK
+      - name: Configurar caminho do NDK e compilar APK
         run: |
+          NDK_PATH=$(ls -d $ANDROID_HOME/ndk/* | tail -n 1)
+          echo "ndk.dir=$NDK_PATH" >> local.properties
           chmod +x gradlew
           ./gradlew assembleNonRootDebug
 
